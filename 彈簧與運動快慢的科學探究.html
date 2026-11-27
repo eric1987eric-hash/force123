@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>彈簧與運動快慢的科學探究｜國小自然五上第4單元互動實驗室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dcf4fc;
+      --error: #c53030;
+      --error-container: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #117a58;
+      --positive-container: #daf5eb;
+      --warning: #b35300;
+      --warning-container: #ffedd8;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Non-Latin Chinese first + DM Sans) */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(17 122 88 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .display em, h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticker Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+    }
+    .card-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .card-interactive {
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-interactive:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: 0 2px 8px rgb(124 82 170 / 0.12);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Badges & Tags */
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+    }
+
+    /* Inputs & Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .input-pill, .select-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: var(--space-xl);
+    }
+    .input-pill:focus, .select-pill:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      outline: none;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover {
+      transform: var(--pop-scale);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      border: 3px solid var(--surface-container-low);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+
+    /* Passport & Rewards */
+    .passport-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .passport-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .badge-slot {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .badge-slot.unlocked {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-value {
+      font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+    }
+    .data-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Feedback Banners */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-info { background: var(--tertiary-container); color: var(--on-surface); }
+    .feedback-success { background: var(--positive-container); color: var(--positive); }
+    .feedback-warning { background: var(--warning-container); color: var(--warning); }
+    .feedback-error { background: var(--error-container); color: var(--error); }
+
+    /* Interactive Stage Containers */
+    .svg-stage {
+      width: 100%;
+      min-height: 280px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-stage {
+      width: 100%;
+      min-height: 270px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+    .chart-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Quiz cards in Section 1 */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-item.solved {
+      box-shadow: var(--shadow-positive);
+    }
+
+    /* QR Code container */
+    .qr-preview-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      box-shadow: var(--shadow-sky);
+    }
+    .qr-preview-box svg {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+
+    .code-snippet {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: monospace;
+      font-size: var(--label-size);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--on-surface);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container query for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .grid-asymmetric, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .card-hero, .card {
+        padding: var(--space-md);
+      }
+      .grid-2, .grid-asymmetric {
+        grid-template-columns: 1fr;
+      }
+      .control-row {
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="card-hero">
+      <div class="kicker">
+        <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+        <span>國小自然科學五上｜第 4 單元互動探究</span>
+      </div>
+      <h1 class="display">彈簧與運動快慢的<em>科學探究</em></h1>
+      <p>
+        「力」看不到也摸不著，卻能改變物體的形狀與運動狀態。跟隨 5 個探究關卡與 4 大互動實驗模擬器，親自操作彈簧秤、拔河力平衡、摩擦力賽道與動物速度比拼，解鎖你的自然科學探究徽章！
+      </p>
+      <nav class="nav-pills" aria-label="單元章節快速導覽">
+        <a class="nav-pill" href="#sec-forces"><i data-lucide="hand" aria-hidden="true" width="16" height="16"></i> 1. 接觸力與超距力</a>
+        <a class="nav-pill" href="#sec-hooke"><i data-lucide="gauge" aria-hidden="true" width="16" height="16"></i> 2. 虎克定律遊戲</a>
+        <a class="nav-pill" href="#sec-tug"><i data-lucide="scale" aria-hidden="true" width="16" height="16"></i> 3. 拔河力平衡遊戲</a>
+        <a class="nav-pill" href="#sec-friction"><i data-lucide="car" aria-hidden="true" width="16" height="16"></i> 4. 摩擦力賽車遊戲</a>
+        <a class="nav-pill" href="#sec-speed"><i data-lucide="zap" aria-hidden="true" width="16" height="16"></i> 5. 速度與能量轉換</a>
+        <a class="nav-pill" href="#sec-share"><i data-lucide="qr-code" aria-hidden="true" width="16" height="16"></i> QR Code 與 GitHub 部署</a>
+      </nav>
+    </header>
+
+    <!-- SCIENCE PASSPORT (REWARDS & PROGRESS) -->
+    <section class="passport-card" aria-labelledby="passport-title">
+      <div class="passport-header">
+        <div>
+          <span class="kicker"><i data-lucide="award" aria-hidden="true" width="15" height="15"></i> 科學探究護照</span>
+          <h2 id="passport-title" style="margin-bottom: var(--space-xs);">收集 5 枚實驗徽章</h2>
+          <p class="muted" id="passport-status-text" style="margin: 0;">尚未開始實驗？點擊下方任一關卡開始收集星星，進度會自動保存！</p>
+        </div>
+        <div class="btn-row">
+          <div class="stat-tile" style="padding: var(--space-sm) var(--space-lg); text-align: center;">
+            <span class="stat-label">探究星星</span>
+            <span class="stat-value" id="total-stars">0</span>
+          </div>
+          <button type="button" class="btn btn-soft" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            <span>重設進度</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="passport-progressbar">
+        <div class="progress-fill" id="passport-progress-fill"></div>
+      </div>
+
+      <div class="badges-grid" id="badges-grid">
+        <div class="badge-slot" id="badge-forces"><i data-lucide="search" aria-hidden="true" width="16" height="16"></i><span>接觸力偵探</span></div>
+        <div class="badge-slot" id="badge-hooke"><i data-lucide="ruler" aria-hidden="true" width="16" height="16"></i><span>彈簧測量大師</span></div>
+        <div class="badge-slot" id="badge-tug"><i data-lucide="scale" aria-hidden="true" width="16" height="16"></i><span>力平衡守護者</span></div>
+        <div class="badge-slot" id="badge-friction"><i data-lucide="flame" aria-hidden="true" width="16" height="16"></i><span>摩擦力探險家</span></div>
+        <div class="badge-slot" id="badge-speed"><i data-lucide="trophy" aria-hidden="true" width="16" height="16"></i><span>極速計算王</span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: TYPES OF FORCES -->
+    <section id="sec-forces" class="reveal-section">
+      <div class="kicker">單元重點 1｜生活中的力</div>
+      <h2>不接觸也能作用的<em>超距力</em>與接觸力</h2>
+      <p>
+        打桌球時球會彈起又落下，體重計能測出我們的體重，這些現象都代表物體受到了力的作用。依照施力時需不需要碰到物體，生活中的力可以分成兩大類：
+      </p>
+
+      <div class="grid-2" style="margin-bottom: var(--space-lg);">
+        <article class="card">
+          <div class="badge-pill" style="margin-bottom: var(--space-sm);">必須碰到物體</div>
+          <h3>接觸力</h3>
+          <p class="muted">手必須接觸購物車，才能用力推或拉它；手握住球、用力踢球、壓扁皮球或拉長彈簧，都屬於接觸力。</p>
+          <div class="svg-stage" style="min-height: 170px;">
+            <svg viewBox="0 0 320 150" aria-hidden="true">
+              <rect x="10" y="122" width="300" height="8" rx="4" fill="var(--outline-variant)"/>
+              <!-- Cart -->
+              <rect x="145" y="55" width="90" height="48" rx="10" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+              <path d="M120 45 L145 55 L145 103 L235 103" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="160" cy="113" r="10" fill="var(--secondary)"/>
+              <circle cx="220" cy="113" r="10" fill="var(--secondary)"/>
+              <!-- Hand push arrow -->
+              <path d="M55 75 L128 75" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
+              <polygon points="135,75 118,64 118,86" fill="var(--primary)"/>
+              <text x="52" y="58" font-size="13" font-weight="700" fill="var(--primary)">手推力（接觸）</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card card-sky">
+          <div class="tag-grape" style="margin-bottom: var(--space-sm);">不須接觸物體</div>
+          <h3>超距力（非接觸力）</h3>
+          <p class="muted">地球對物體的引力就是<strong>重力</strong>（物體的重量），方向永遠向下。葉子飄落地面、球離開手後往下掉，以及磁鐵隔空吸鐵釘，都是超距力。</p>
+          <div class="svg-stage" style="min-height: 170px;">
+            <svg viewBox="0 0 320 150" aria-hidden="true">
+              <rect x="10" y="125" width="300" height="8" rx="4" fill="var(--outline-variant)"/>
+              <!-- Falling ball & leaf -->
+              <circle cx="105" cy="48" r="18" fill="var(--tertiary)"/>
+              <path d="M105 72 L105 108" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="105,118 96,102 114,102" fill="var(--primary)"/>
+              <text x="72" y="22" font-size="13" font-weight="700" fill="var(--on-surface)">放開的球</text>
+              <!-- Leaf -->
+              <path d="M210 38 Q236 22 246 48 Q220 62 210 38 Z" fill="var(--positive)"/>
+              <path d="M228 60 L228 106" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="228,118 219,102 237,102" fill="var(--primary)"/>
+              <text x="188" y="22" font-size="13" font-weight="700" fill="var(--on-surface)">飄落的葉子</text>
+              <text x="130" y="108" font-size="12" font-weight="700" fill="var(--primary)">重力向下</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <div class="card card-grape">
+        <div class="passport-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="margin-bottom: var(--space-xs);">互動小任務：生活力學分類偵探</h3>
+            <p class="muted" style="margin: 0;">判斷下面 4 個生活情境屬於「接觸力」還是「超距力」，全部答對即可獲得「接觸力偵探」徽章！</p>
+          </div>
+          <span class="badge-pill" id="forces-quiz-score">已完成 0 / 4 題</span>
+        </div>
+        <div class="card-grid" id="forces-quiz-container"></div>
+        <div id="forces-quiz-feedback" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 & GAME 1: HOOKE'S LAW -->
+    <section id="sec-hooke" class="reveal-section card-wrapper">
+      <div class="kicker">單元重點 2｜彈簧與力的測量</div>
+      <h2>在彈性限度內，彈簧伸長量與受力成<em>正比</em></h2>
+      <p>
+        皮球的變形受充氣量影響、橡皮筋拉久了會疲乏；金屬材質的<strong>彈簧</strong>在停止受力後能恢復原狀，配合重量固定的標準<strong>砝碼</strong>（例如每個 10 公克重），就是最可靠的測力工具！
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="card">
+          <h3>虎克定律</h3>
+          <p class="muted" style="margin: 0;">在彈性限度內，彈簧受到的力量愈大，伸長的長度就愈長；且「外力大小」與「彈簧伸長量」成正比（每多掛 10 公克重，伸長量增加固定公分數）。</p>
+        </div>
+        <div class="card card-sky">
+          <h3>彈性限度</h3>
+          <p class="muted" style="margin: 0;">有彈性的物體所能承受的最大作用力數值。若掛過重物品超過彈性限度，彈簧就會永久變形，無法恢復原長！</p>
+        </div>
+        <div class="card card-grape">
+          <h3>彈簧秤使用與歸零</h3>
+          <p class="muted" style="margin: 0;">使用前先讓彈簧秤垂直靜止，確認指針是否對準「0」刻度；若沒有歸零須先校正歸零，讀數時視線應與指針保持平視。</p>
+        </div>
+      </div>
+
+      <!-- GAME 1 -->
+      <div class="card" id="game-hooke">
+        <div class="passport-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill">遊戲一｜虎克定律實驗室</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">彈簧掛砝碼與即時座標圖挑戰</h3>
+            <p class="muted" style="margin: 0;">先幫彈簧秤「歸零」，再依序掛上 10 公克重砝碼，觀察右側座標圖並小心別超過彈性限度（60 公克重）！</p>
+          </div>
+          <div class="tag-grape" id="hooke-quest-badge">任務進度：0 / 3</div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Left: Spring Simulator -->
+          <div class="card-well">
+            <div class="svg-stage" style="min-height: 360px; background: var(--surface-container-low);">
+              <svg id="hooke-svg" viewBox="0 0 320 360" aria-label="彈簧掛砝碼實驗動畫">
+                <!-- Stand -->
+                <rect x="40" y="20" width="16" height="320" rx="6" fill="var(--secondary)"/>
+                <rect x="20" y="330" width="140" height="14" rx="7" fill="var(--on-surface)"/>
+                <rect x="40" y="20" width="150" height="14" rx="7" fill="var(--secondary)"/>
+                <!-- Ruler -->
+                <rect x="222" y="42" width="46" height="270" rx="10" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2"/>
+                <g id="hooke-ruler-ticks"></g>
+                <!-- Zero marker -->
+                <line x1="214" y1="120" x2="226" y2="120" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                <text x="274" y="124" font-size="11" font-weight="700" fill="var(--primary)">0 cm</text>
+                <!-- Spring coils -->
+                <path id="hooke-spring-path" d="" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Pointer -->
+                <g id="hooke-pointer-group">
+                  <line x1="150" y1="120" x2="220" y2="120" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                  <polygon points="222,120 210,114 210,126" fill="var(--primary)"/>
+                </g>
+                <!-- Hook & Weights -->
+                <g id="hooke-weights-group"></g>
+              </svg>
+            </div>
+
+            <div class="grid-2" style="margin-top: var(--space-md); gap: var(--space-sm);">
+              <div class="stat-tile">
+                <span class="stat-label">目前掛載總重量</span>
+                <span class="stat-value" id="hooke-weight-display">0 g</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">尺規讀數（伸長量）</span>
+                <span class="stat-value" id="hooke-ext-display">+0.5 cm</span>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-secondary" id="btn-hooke-zero" onclick="zeroSpringScale()">
+                <i data-lucide="crosshair" aria-hidden="true" width="16" height="16"></i>
+                <span>彈簧秤歸零</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-hooke-add" onclick="addHookeWeight()">
+                <i data-lucide="plus-circle" aria-hidden="true" width="16" height="16"></i>
+                <span>掛上 10g 砝碼</span>
+              </button>
+              <button type="button" class="btn btn-soft" id="btn-hooke-remove" onclick="removeHookeWeight()">
+                <i data-lucide="minus-circle" aria-hidden="true" width="16" height="16"></i>
+                <span>取下 10g</span>
+              </button>
+              <button type="button" class="btn btn-quiet" id="btn-hooke-replace" onclick="replaceSpring()">
+                <i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i>
+                <span>更換新彈簧</span>
+              </button>
+            </div>
+
+            <div id="hooke-feedback" class="feedback-box feedback-warning" style="margin-top: var(--space-md);">
+              <i data-lucide="alert-circle" aria-hidden="true" width="18" height="18"></i>
+              <span>提醒：指針目前在 +0.5 cm，還沒歸零！請先按「彈簧秤歸零」再開始掛砝碼。</span>
+            </div>
+          </div>
+
+          <!-- Right: Live Coordinate Chart & Table -->
+          <div>
+            <h3 style="margin-bottom: var(--space-xs);">即時座標關係圖（砝碼重量 vs. 伸長量）</h3>
+            <p class="muted" style="font-size: var(--label-size); margin-bottom: var(--space-sm);">
+              彈性限度設定為 <strong>60 公克重</strong>（每 10g 正常伸長 1.5 cm）。觀察線段是否呈直線正比！
+            </p>
+            <div class="chart-stage">
+              <svg id="hooke-chart-svg" viewBox="0 0 420 270" aria-label="虎克定律即時座標圖"></svg>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <div class="kicker" style="margin-bottom: var(--space-xs);">探究任務清單</div>
+              <ul id="hooke-quests-list" style="margin: 0; padding-left: var(--space-lg); font-size: var(--label-size); color: var(--on-surface-variant);">
+                <li id="hq-1">任務 1：將彈簧秤正確歸零（未掛砝碼時讀數為 0.0 cm）</li>
+                <li id="hq-2">任務 2：在彈性限度內紀錄至少 4 組數據（10g～40g），驗證正比關係</li>
+                <li id="hq-3">任務 3：測試並找出彈簧超過彈性限度（&gt; 60g）時的永久變形現象</li>
+              </ul>
+            </div>
+
+            <div style="margin-top: var(--space-md); max-height: 170px; overflow-y: auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>砝碼數量</th>
+                    <th>總重量 (公克重)</th>
+                    <th>彈簧伸長量 (cm)</th>
+                    <th>狀態</th>
+                  </tr>
+                </thead>
+                <tbody id="hooke-table-body">
+                  <tr>
+                    <td colspan="4" class="muted">請先歸零並掛上砝碼以紀錄數據。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 & GAME 2: FORCE BALANCE (TUG OF WAR) -->
+    <section id="sec-tug" class="reveal-section card-wrapper">
+      <div class="kicker">單元重點 3｜力的平衡</div>
+      <h2>大小相同、方向相反的力讓物體<em>靜止平衡</em></h2>
+      <p>
+        當手握住球時，手對球向上的力量剛好等於球向下的重力，所以球沒有掉下去。在同一直線上，若兩邊的拉力大小相等、方向相反，物體會保持靜止平衡；若受力大小不同，物體就會向力量較大的一方移動！
+      </p>
+
+      <div class="card card-grape" id="game-tug">
+        <div class="passport-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill">遊戲二｜拔河力量平衡對決</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">調整甲乙兩隊拉力，觀察中線迴紋針移動</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="拔河模式切換">
+            <button type="button" class="seg-btn active" id="tug-mode-free" onclick="setTugMode('free')">自由實驗模式</button>
+            <button type="button" class="seg-btn" id="tug-mode-quiz" onclick="setTugMode('quiz')">平衡挑戰賽 (3題)</button>
+          </div>
+        </div>
+
+        <div id="tug-quiz-banner" class="feedback-box feedback-info" style="display: none; margin-bottom: var(--space-md);">
+          <i data-lucide="target" aria-hidden="true" width="18" height="18"></i>
+          <span id="tug-quiz-prompt">挑戰題 1/3：乙隊目前施力 60 公克重，請調整甲隊拉力使迴紋針保持靜止平衡！</span>
+        </div>
+
+        <div class="svg-stage" style="min-height: 220px; background: var(--surface-container-low);">
+          <svg id="tug-svg" viewBox="0 0 680 200" aria-label="拔河力量平衡模擬器">
+            <!-- Ground & Center line -->
+            <rect x="20" y="160" width="640" height="10" rx="5" fill="var(--surface-container-high)"/>
+            <line x1="340" y1="30" x2="340" y2="175" stroke="var(--outline)" stroke-width="3" stroke-dasharray="6 6"/>
+            <text x="340" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">中線基準點</text>
+
+            <!-- Dynamic Rope & Paperclip Group -->
+            <g id="tug-rope-group">
+              <line x1="110" y1="110" x2="570" y2="110" stroke="var(--warning)" stroke-width="8" stroke-linecap="round"/>
+              <!-- Left Team (Pink) -->
+              <circle cx="110" cy="80" r="18" fill="var(--primary)"/>
+              <rect x="92" y="100" width="36" height="44" rx="12" fill="var(--primary)"/>
+              <text x="110" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">甲隊</text>
+              <!-- Right Team (Grape) -->
+              <circle cx="570" cy="80" r="18" fill="var(--secondary)"/>
+              <rect x="552" y="100" width="36" height="44" rx="12" fill="var(--secondary)"/>
+              <text x="570" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">乙隊</text>
+              <!-- Center Paperclip -->
+              <rect x="331" y="96" width="18" height="32" rx="9" fill="none" stroke="var(--tertiary)" stroke-width="5"/>
+              <circle cx="340" cy="112" r="4" fill="var(--on-surface)"/>
+            </g>
+
+            <!-- Force Arrows -->
+            <g id="tug-left-arrow">
+              <line x1="160" y1="62" x2="80" y2="62" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="68,62 86,52 86,72" fill="var(--primary)"/>
+              <text id="tug-left-label" x="120" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">50 g</text>
+            </g>
+            <g id="tug-right-arrow">
+              <line x1="520" y1="62" x2="600" y2="62" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="612,62 594,52 594,72" fill="var(--secondary)"/>
+              <text id="tug-right-label" x="560" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">50 g</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid-2" style="margin-top: var(--space-md);">
+          <div class="card-well">
+            <div class="field-group">
+              <label class="field-label" for="tug-left-slider">甲隊拉力（向左，公克重）</label>
+              <div class="control-row">
+                <input type="range" id="tug-left-slider" min="0" max="100" step="10" value="50" oninput="syncTugLeftFromSlider(this.value)" style="flex: 1;">
+                <input type="number" class="input-pill tabular" id="tug-left-number" min="0" max="100" step="10" value="50" oninput="syncTugLeftFromNumber(this.value)" style="width: 90px; text-align: center;">
+              </div>
+            </div>
+          </div>
+
+          <div class="card-well">
+            <div class="field-group">
+              <label class="field-label" for="tug-right-slider">乙隊拉力（向右，公克重）</label>
+              <div class="control-row">
+                <input type="range" id="tug-right-slider" min="0" max="100" step="10" value="50" oninput="syncTugRightFromSlider(this.value)" style="flex: 1;">
+                <input type="number" class="input-pill tabular" id="tug-right-number" min="0" max="100" step="10" value="50" oninput="syncTugRightFromNumber(this.value)" style="width: 90px; text-align: center;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top: var(--space-md); justify-content: space-between;">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="runTugSimulation()">
+              <i data-lucide="play" aria-hidden="true" width="16" height="16"></i>
+              <span>開始拔河實驗</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="resetTugCenter()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+              <span>歸位中線</span>
+            </button>
+          </div>
+          <div class="stat-tile" style="padding: var(--space-sm) var(--space-lg);">
+            <span class="stat-label">合力結果</span>
+            <span class="stat-value" id="tug-net-result" style="font-size: var(--subhead-size);">靜止平衡（合力 0 g）</span>
+          </div>
+        </div>
+
+        <div id="tug-feedback" class="feedback-box feedback-success" style="margin-top: var(--space-md);">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>甲乙兩隊拉力都是 50 公克重，方向相反、大小相同，迴紋針會停在正中央保持靜止平衡！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 & GAME 3: FRICTION -->
+    <section id="sec-friction" class="reveal-section card-wrapper">
+      <div class="kicker">單元重點 4｜摩擦力</div>
+      <h2>表面愈粗糙，阻礙滑動的<em>摩擦力</em>愈大</h2>
+      <p>
+        當物體在接觸面上滑動時，接觸面會產生阻礙運動的「摩擦力」。平滑的地面摩擦力小，只要較小的力就能拉動，滑行也更遠；粗糙的地面摩擦力大，需要較大的力才能拉動，滑行距離也較短。
+      </p>
+
+      <div class="card card-sky" id="game-friction">
+        <div class="passport-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill">遊戲三｜摩擦力賽車試驗場</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">切換路面材質，測量靜止拉力與滑行距離</h3>
+          </div>
+          <span class="tag-grape" id="friction-tested-count">已實測 0 / 3 種路面</span>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-md); justify-content: space-between;">
+          <div class="field-group">
+            <span class="field-label">1. 選擇跑道表面材質</span>
+            <div class="segmented" role="group" aria-label="跑道材質選擇">
+              <button type="button" class="seg-btn active" id="surf-tile" onclick="selectFrictionSurface('tile')">平滑磁磚面</button>
+              <button type="button" class="seg-btn" id="surf-wood" onclick="selectFrictionSurface('wood')">木板桌面</button>
+              <button type="button" class="seg-btn" id="surf-sand" onclick="selectFrictionSurface('sand')">粗糙砂紙面</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">2. 選擇賽車載重</span>
+            <div class="segmented" role="group" aria-label="賽車載重選擇">
+              <button type="button" class="seg-btn active" id="car-light" onclick="selectCarMass('light')">空車 (100g)</button>
+              <button type="button" class="seg-btn" id="car-heavy" onclick="selectCarMass('heavy')">載重車 (200g)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-stage" style="min-height: 190px; background: var(--surface-container-low);">
+          <svg id="friction-svg" viewBox="0 0 680 175" aria-label="摩擦力賽車跑道">
+            <!-- Track surface -->
+            <rect id="friction-track-bg" x="20" y="120" width="640" height="24" rx="12" fill="var(--tertiary-container)"/>
+            <g id="friction-track-texture"></g>
+            <!-- Distance markers -->
+            <g font-size="11" font-weight="700" fill="var(--on-surface-variant)">
+              <text x="65" y="162">0 cm</text>
+              <text x="205" y="162">30 cm</text>
+              <text x="345" y="162">60 cm</text>
+              <text x="485" y="162">90 cm</text>
+              <text x="610" y="162">120 cm</text>
+            </g>
+            <!-- Race car -->
+            <g id="friction-car-group" transform="translate(45, 72)">
+              <rect x="0" y="14" width="76" height="28" rx="12" fill="var(--primary)"/>
+              <rect x="14" y="2" width="40" height="18" rx="8" fill="var(--secondary)"/>
+              <circle cx="18" cy="44" r="10" fill="var(--on-surface)"/>
+              <circle cx="58" cy="44" r="10" fill="var(--on-surface)"/>
+              <circle cx="18" cy="44" r="4" fill="var(--surface-container-low)"/>
+              <circle cx="58" cy="44" r="4" fill="var(--surface-container-low)"/>
+              <!-- Cargo badge when heavy -->
+              <rect id="car-cargo-block" x="22" y="-8" width="24" height="10" rx="4" fill="var(--warning)" opacity="0"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-secondary" onclick="testPullForce()">
+            <i data-lucide="gauge" aria-hidden="true" width="16" height="16"></i>
+            <span>測量拉動所需拉力</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="launchFrictionCar()">
+            <i data-lucide="rocket" aria-hidden="true" width="16" height="16"></i>
+            <span>固定推力發射滑行</span>
+          </button>
+        </div>
+
+        <div class="grid-asymmetric" style="margin-top: var(--space-md);">
+          <div class="grid-2" style="gap: var(--space-sm);">
+            <div class="stat-tile">
+              <span class="stat-label">剛好拉動所需拉力</span>
+              <span class="stat-value" id="friction-pull-val">-- g</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">固定推力滑行距離</span>
+              <span class="stat-value" id="friction-dist-val">-- cm</span>
+            </div>
+            <div id="friction-feedback" class="feedback-box feedback-info" style="grid-column: 1 / -1;">
+              <i data-lucide="info" aria-hidden="true" width="18" height="18"></i>
+              <span>請分別測試三種跑道表面，比較「需要多少拉力」與「能滑行多遠」！</span>
+            </div>
+          </div>
+
+          <div class="chart-stage" style="min-height: 200px; padding: var(--space-sm);">
+            <svg id="friction-chart-svg" viewBox="0 0 360 185" aria-label="不同表面滑行距離比較圖"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 & GAME 4: SPEED, DISTANCE, TIME & ENERGY CONSERVATION -->
+    <section id="sec-speed" class="reveal-section card-wrapper">
+      <div class="kicker">單元重點 5｜運動狀態的快慢與能量守恆</div>
+      <h2>速度＝距離 ÷ 時間，動能與位能互相轉換且<em>總能量不變</em></h2>
+      <p>
+        要比較物體運動的快慢有兩種標準方法：<strong>相同時間內比距離</strong>（移動距離愈長愈快），或是<strong>相同距離內比時間</strong>（花費時間愈少愈快）。自然界中的運動同時伴隨能量轉換：高處具有<strong>重力位能</strong>，移動具有<strong>動能</strong>，滑坡時位能與動能互相轉換，在沒有摩擦損耗的理想情況下總能量守恆！
+      </p>
+
+      <!-- Energy Conservation Mini-Lab -->
+      <div class="card" style="margin-bottom: var(--space-lg);">
+        <div class="passport-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag-grape">互動概念探索｜總能量不變</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">滑坡上的位能與動能轉換</h3>
+            <p class="muted" style="margin: 0;">拖動滑桿改變滑車在山坡軌道的位置，觀察「重力位能」與「動能」如何此消彼長，但總能量始終不變！</p>
+          </div>
+          <div class="stat-tile" style="padding: var(--space-xs) var(--space-md);">
+            <span class="stat-label">總能量（位能＋動能）</span>
+            <span class="stat-value" style="font-size: var(--subhead-size);">100 焦耳（不變）</span>
+          </div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div>
+            <div class="svg-stage" style="min-height: 190px;">
+              <svg id="energy-svg" viewBox="0 0 380 180" aria-label="滑坡位能動能轉換示意圖">
+                <path d="M 30 35 Q 110 35 190 145 Q 270 35 350 35" fill="none" stroke="var(--secondary)" stroke-width="6" stroke-linecap="round"/>
+                <line x1="20" y1="155" x2="360" y2="155" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4"/>
+                <text x="34" y="24" font-size="11" font-weight="700" fill="var(--on-surface-variant)">最高點（位能最大）</text>
+                <text x="190" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">最低點（速度最快・動能最大）</text>
+                <g id="energy-ball" transform="translate(30, 35)">
+                  <circle cx="0" cy="-12" r="12" fill="var(--primary)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="field-group" style="margin-top: var(--space-md);">
+              <label class="field-label" for="energy-pos-slider">滑車軌道位置（0% 左高點 → 50% 谷底 → 100% 右高點）</label>
+              <input type="range" id="energy-pos-slider" min="0" max="100" step="1" value="15" oninput="updateEnergyLab(this.value)">
+            </div>
+          </div>
+
+          <div class="card-well" style="display: grid; gap: var(--space-md);">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--label-size); font-weight: 700;">
+                <span>重力位能（高度決定）</span>
+                <span class="tabular" id="pe-val">79 焦耳</span>
+              </div>
+              <div class="progress-track" style="margin-top: var(--space-xs);">
+                <div class="progress-fill" id="pe-bar" style="width: 79%; background: var(--secondary);"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--label-size); font-weight: 700;">
+                <span>動能（速度決定）</span>
+                <span class="tabular" id="ke-val">21 焦耳</span>
+              </div>
+              <div class="progress-track" style="margin-top: var(--space-xs);">
+                <div class="progress-fill" id="ke-bar" style="width: 21%; background: var(--primary);"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: var(--label-size); font-weight: 700;">
+                <span>總能量（守恆）</span>
+                <span class="tabular">100 焦耳</span>
+              </div>
+              <div class="progress-track" style="margin-top: var(--space-xs);">
+                <div class="progress-fill" style="width: 100%; background: var(--tertiary);"></div>
+              </div>
+            </div>
+            <p class="muted" id="energy-desc" style="font-size: var(--label-size); margin: 0;">
+              正在滑坡高處向下滑，重力位能逐漸減少、轉換為愈來愈大的動能，速度加快！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 4 -->
+      <div class="card card-grape" id="game-speed">
+        <div class="passport-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill">遊戲四｜速度與距離大挑戰</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">課本動物速度比拼賽 &amp; 速度公式闖關</h3>
+          </div>
+          <span class="tag-grape" id="speed-quiz-badge">計算闖關：0 / 3 題</span>
+        </div>
+
+        <!-- Animal Race Simulator -->
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="racer-a">選手 A</label>
+            <select class="select-pill" id="racer-a">
+              <option value="bolt">尤塞恩・博爾特（時速 39 公里）</option>
+              <option value="ostrich">鴕鳥（時速 72 公里）</option>
+              <option value="rhino">犀牛（時速 56 公里）</option>
+              <option value="kid">五年級跑步小將（時速 18 公里）</option>
+              <option value="snail">蝸牛（時速 0.011 公里）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="racer-b">選手 B</label>
+            <select class="select-pill" id="racer-b">
+              <option value="ostrich" selected>鴕鳥（時速 72 公里）</option>
+              <option value="rhino">犀牛（時速 56 公里）</option>
+              <option value="bolt">尤塞恩・博爾特（時速 39 公里）</option>
+              <option value="kid">五年級跑步小將（時速 18 公里）</option>
+              <option value="snail">蝸牛（時速 0.011 公里）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <span class="field-label">比較規則</span>
+            <div class="segmented" role="group" aria-label="比較速度規則">
+              <button type="button" class="seg-btn active" id="race-mode-dist" onclick="setRaceMode('fixed-dist')">相同距離比時間 (100m)</button>
+              <button type="button" class="seg-btn" id="race-mode-time" onclick="setRaceMode('fixed-time')">相同時間比距離 (10秒)</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="startAnimalRace()">
+            <i data-lucide="flag" aria-hidden="true" width="16" height="16"></i>
+            <span>鳴槍起跑</span>
+          </button>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="svg-stage" style="min-height: 190px; background: var(--surface-container-low);">
+            <svg id="race-svg" viewBox="0 0 420 175" aria-label="動物速度賽跑動畫">
+              <!-- Lanes -->
+              <rect x="20" y="28" width="380" height="48" rx="14" fill="var(--surface-container)"/>
+              <rect x="20" y="96" width="380" height="48" rx="14" fill="var(--surface-container)"/>
+              <line x1="370" y1="22" x2="370" y2="152" stroke="var(--primary)" stroke-width="3" stroke-dasharray="5 5"/>
+              <text x="370" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">終點</text>
+              <!-- Racer A -->
+              <g id="racer-a-sprite" transform="translate(36, 52)">
+                <circle cx="0" cy="0" r="16" fill="var(--primary)"/>
+                <text x="0" y="5" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-primary)">A</text>
+              </g>
+              <text id="racer-a-tag" x="30" y="23" font-size="11" font-weight="700" fill="var(--primary)">選手 A</text>
+              <!-- Racer B -->
+              <g id="racer-b-sprite" transform="translate(36, 120)">
+                <circle cx="0" cy="0" r="16" fill="var(--secondary)"/>
+                <text x="0" y="5" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-secondary)">B</text>
+              </g>
+              <text id="racer-b-tag" x="30" y="91" font-size="11" font-weight="700" fill="var(--secondary)">選手 B</text>
+            </svg>
+          </div>
+
+          <div class="chart-stage" style="min-height: 190px; padding: var(--space-sm);">
+            <svg id="race-chart-svg" viewBox="0 0 360 175" aria-label="速度比較長條圖"></svg>
+          </div>
+        </div>
+
+        <div id="race-feedback" class="feedback-box feedback-info" style="margin-top: var(--space-md);">
+          <i data-lucide="info" aria-hidden="true" width="18" height="18"></i>
+          <span>選擇兩位選手並按下「鳴槍起跑」，看看長條圖怎麼呈現快慢！</span>
+        </div>
+
+        <!-- Speed Calculation Challenge -->
+        <div class="card-well" style="margin-top: var(--space-lg);">
+          <h3 style="margin-bottom: var(--space-xs);">速度公式計算闖關（距離 ÷ 時間 ＝ 速度）</h3>
+          <p class="muted" id="speed-q-text" style="margin-bottom: var(--space-md);"></p>
+          <div class="control-row">
+            <div class="field-group" style="flex: 1; max-width: 240px;">
+              <label class="field-label" for="speed-answer-input">輸入你的計算答案（數字）</label>
+              <input type="number" step="any" class="input-pill tabular" id="speed-answer-input" placeholder="例如：5">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="submitSpeedAnswer()">送出答案</button>
+            <button type="button" class="btn btn-soft" onclick="nextSpeedQuestion()">換下一題</button>
+          </div>
+          <div id="speed-quiz-feedback" style="margin-top: var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QR CODE & GITHUB DEPLOYMENT -->
+    <section id="sec-share" class="reveal-section card-wrapper">
+      <div class="kicker">教學分享與開源託管</div>
+      <h2>教室掃碼開啟 <em>QR Code</em> 與 GitHub Pages 部署</h2>
+      <p>
+        老師或同學可以使用下方的 QR Code 產生器，讓平板或手機快速掃描進入本網站；也可以一鍵下載完整單一 HTML 檔，透過 GitHub Pages 免費託管成專屬科學網站。
+      </p>
+
+      <div class="grid-2">
+        <!-- QR Code Generator Card -->
+        <div class="card card-sky">
+          <div class="passport-header" style="margin-bottom: var(--space-sm);">
+            <h3 style="margin: 0;"><i data-lucide="qr-code" aria-hidden="true" width="20" height="20" style="vertical-align: -3px;"></i> 網址 QR Code 顯示與分享</h3>
+          </div>
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="qr-input-url">輸入要轉換成 QR Code 的網址或文字</label>
+            <input type="text" class="input-pill" id="qr-input-url" value="username.github.io/science-unit4-lab/" oninput="renderQRCode(this.value)">
+          </div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-soft" onclick="useCurrentPageUrl()">使用目前網址</button>
+            <button type="button" class="btn btn-secondary" onclick="downloadQRCodeSvg()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              <span>下載 QR Code SVG</span>
+            </button>
+          </div>
+          <div class="qr-preview-box">
+            <div id="qr-svg-holder">
+              <svg id="generated-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="分享網址 QR Code"></svg>
+            </div>
+            <p class="muted" id="qr-caption" style="font-size: var(--label-size); margin: var(--space-sm) 0 0 0; word-break: break-all; text-align: center;"></p>
+          </div>
+        </div>
+
+        <!-- GitHub Link & Pages Deployment Guide -->
+        <div class="card card-grape">
+          <h3 style="margin-bottom: var(--space-xs);"><i data-lucide="git-branch" aria-hidden="true" width="20" height="20" style="vertical-align: -3px;"></i> GitHub 連結與 Pages 託管說明</h3>
+          <p class="muted" style="font-size: var(--label-size);">
+            輸入你的 GitHub 帳號與專案名稱，即可自動預覽免費網址並更新左側 QR Code，再下載單一 HTML 檔上傳至 <strong>github.com</strong>！
+          </p>
+
+          <div class="grid-2" style="gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="gh-user-input">GitHub 帳號</label>
+              <input type="text" class="input-pill" id="gh-user-input" value="science5a" oninput="updateGitHubPreview()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gh-repo-input">專案倉庫 (Repository)</label>
+              <input type="text" class="input-pill" id="gh-repo-input" value="force-motion-lab" oninput="updateGitHubPreview()">
+            </div>
+          </div>
+
+          <div class="card-well" style="margin-bottom: var(--space-md);">
+            <span class="stat-label">你的專屬 GitHub Pages 網址</span>
+            <strong id="gh-pages-url" style="color: var(--primary); word-break: break-all;">science5a.github.io/force-motion-lab/</strong>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="applyGitHubUrlToQR()">
+                <i data-lucide="qr-code" aria-hidden="true" width="16" height="16"></i>
+                <span>套用到左側 QR Code</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadSelfHtml()">
+                <i data-lucide="file-code" aria-hidden="true" width="16" height="16"></i>
+                <span>匯出 index.html</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="code-snippet" id="gh-deploy-steps">1. 前往 github.com 登入並點擊「New repository」建立公開倉庫（例如 force-motion-lab）。
+2. 點擊下方「匯出 index.html」，將本檔案命名為 index.html 上傳至倉庫根目錄。
+3. 或在終端機執行：
+   git init &amp;&amp; git add index.html &amp;&amp; git commit -m "發布國小自然第4單元網站"
+   git branch -M main &amp;&amp; git push -u origin main
+4. 進入倉庫 Settings → Pages → Source 選擇「Deploy from a branch (main / root)」，儲存後約 1 分鐘即可開啟！</div>
+
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-soft" onclick="copyDeployCommands(this)">
+              <i data-lucide="copy" aria-hidden="true" width="16" height="16"></i>
+              <span>複製 Git 部署指令</span>
+            </button>
+          </div>
+          <div id="share-feedback" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="card-well" style="text-align: left;">
+      <p style="margin-bottom: var(--space-xs); font-weight: 700;">學習成果與資料來源</p>
+      <p class="muted" style="font-size: var(--label-size); margin: 0;">
+        資料來源：115 學年度國小自然科學五上（第 4 單元：力與運動 — 力的測量、摩擦力、運動狀態的快慢）課程教材內容整理與教學設計。
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // GLOBAL PERSISTENT STATE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      stars: 0,
+      badges: {
+        forces: false,
+        hooke: false,
+        tug: false,
+        friction: false,
+        speed: false
+      },
+      forcesSolved: {},
+      hooke: {
+        isZeroed: false,
+        weightsCount: 0,
+        damaged: false,
+        records: [],
+        quests: { q1: false, q2: false, q3: false }
+      },
+      tug: {
+        left: 50,
+        right: 50,
+        quizSolved: 0
+      },
+      friction: {
+        testedSurfaces: {}
+      },
+      speed: {
+        quizIndex: 0,
+        quizSolvedCount: 0,
+        solvedIds: {}
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function addStars(amount) {
+      appState.stars += amount;
+      updatePassportUI();
+      saveState();
+    }
+
+    function unlockBadge(key, bonusStars) {
+      if (!appState.badges[key]) {
+        appState.badges[key] = true;
+        appState.stars += (bonusStars || 5);
+        updatePassportUI();
+        saveState();
+      }
+    }
+
+    function updatePassportUI() {
+      const starsEl = document.getElementById('total-stars');
+      if (starsEl) starsEl.textContent = String(appState.stars);
+
+      const badgeKeys = ['forces', 'hooke', 'tug', 'friction', 'speed'];
+      let unlockedCount = 0;
+      for (let i = 0; i < badgeKeys.length; i++) {
+        const key = badgeKeys[i];
+        const el = document.getElementById('badge-' + key);
+        if (el) {
+          if (appState.badges[key]) {
+            el.classList.add('unlocked');
+            unlockedCount++;
+          } else {
+            el.classList.remove('unlocked');
+          }
+        }
+      }
+
+      const fill = document.getElementById('passport-progress-fill');
+      if (fill) fill.style.width = ((unlockedCount / 5) * 100) + '%';
+
+      const bar = document.getElementById('passport-progressbar');
+      if (bar) bar.setAttribute('aria-valuenow', String(unlockedCount));
+
+      const statusText = document.getElementById('passport-status-text');
+      if (statusText) {
+        if (unlockedCount === 0) {
+          statusText.textContent = `尚未解鎖徽章，點擊下方互動關卡開始探究，進度會自動保存！`;
+        } else if (unlockedCount < 5) {
+          statusText.textContent = `太棒了！已收集 ${unlockedCount} / 5 枚科學徽章，繼續完成其他實驗吧！`;
+        } else {
+          statusText.textContent = `恭喜達成！你已集滿全部 5 枚徽章，榮獲「五年級自然探究小博士」稱號！`;
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再點一次確認重設';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>重設進度</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>重設進度</span>`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderForcesQuiz();
+      renderHookeAll();
+      renderTugAll();
+      renderFrictionAll();
+      renderSpeedQuiz();
+      updatePassportUI();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // SECTION 1: FORCES QUIZ
+    // =========================================================================
+    const FORCES_QUESTIONS = [
+      {
+        id: 'fq1',
+        title: `手推購物車往前移動`,
+        answer: 'contact',
+        explain: `手必須直接碰到購物車把手的表面才能施力推動，屬於「接觸力」。`
+      },
+      {
+        id: 'fq2',
+        title: `枯黃的葉子從樹梢飄落地面`,
+        answer: 'noncontact',
+        explain: `葉子沒有被任何物體拉著，是地球引力（重力）隔空作用使它向下掉落，屬於「超距力」。`
+      },
+      {
+        id: 'fq3',
+        title: `磁鐵不碰觸鐵釘卻能隔空吸起鐵釘`,
+        answer: 'noncontact',
+        explain: `磁力不需要直接接觸鐵釘就能產生吸引作用，屬於「超距力」。`
+      },
+      {
+        id: 'fq4',
+        title: `人站在體重計上，讓彈簧壓縮顯示體重`,
+        answer: 'contact',
+        explain: `雖然體重源於地球重力，但體重計面板必須與雙腳接觸受力才會壓縮讀數（注意：雙腳壓體重計是接觸力，而地球拉人是重力超距力；此處強調人壓體重計）。`
+      }
+    ];
+
+    function renderForcesQuiz() {
+      const container = document.getElementById('forces-quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let solvedCount = 0;
+      FORCES_QUESTIONS.forEach((q, idx) => {
+        const isSolved = Boolean(appState.forcesSolved[q.id]);
+        if (isSolved) solvedCount++;
+
+        const card = document.createElement('div');
+        card.className = 'quiz-item' + (isSolved ? ' solved' : '');
+        card.innerHTML = `
+          <div style="font-weight: 700;">${idx + 1}. ${q.title}</div>
+          <div class="btn-row">
+            <button type="button" class="btn ${isSolved && q.answer === 'contact' ? 'btn-primary' : 'btn-soft'}" onclick="answerForcesQuiz('${q.id}', 'contact')">接觸力</button>
+            <button type="button" class="btn ${isSolved && q.answer === 'noncontact' ? 'btn-secondary' : 'btn-soft'}" onclick="answerForcesQuiz('${q.id}', 'noncontact')">超距力</button>
+          </div>
+          <div id="fq-msg-${q.id}" class="muted" style="font-size: var(--label-size);">${isSolved ? '答對了！' + q.explain : '請點選你的判斷'}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      const scoreBadge = document.getElementById('forces-quiz-score');
+      if (scoreBadge) scoreBadge.textContent = `已完成 ${solvedCount} / ${FORCES_QUESTIONS.length} 題`;
+
+      const fb = document.getElementById('forces-quiz-feedback');
+      if (fb) {
+        if (solvedCount === FORCES_QUESTIONS.length) {
+          fb.innerHTML = `<div class="feedback-box feedback-success"><i data-lucide="award" aria-hidden="true" width="18" height="18"></i><span>全部答對！你已成功解鎖「接觸力偵探」徽章！</span></div>`;
+        } else {
+          fb.innerHTML = '';
+        }
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function answerForcesQuiz(qId, choice) {
+      const q = FORCES_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const msgEl = document.getElementById('fq-msg-' + qId);
+      if (choice === q.answer) {
+        if (!appState.forcesSolved[qId]) {
+          appState.forcesSolved[qId] = true;
+          addStars(2);
+        }
+        if (Object.keys(appState.forcesSolved).length === FORCES_QUESTIONS.length) {
+          unlockBadge('forces', 5);
+        }
+        renderForcesQuiz();
+      } else if (msgEl) {
+        msgEl.innerHTML = `<span style="color: var(--error); font-weight: 700;">再想一想：這個作用需要直接碰到物體嗎？</span>`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 2 & GAME 1: HOOKE'S LAW SIMULATOR
+    // =========================================================================
+    const HOOKE_LIMIT_COUNT = 6; // 60g elastic limit
+    const HOOKE_MAX_COUNT = 8;   // 80g max hangable
+    const CM_PER_10G = 1.5;
+
+    function buildRulerTicks() {
+      const g = document.getElementById('hooke-ruler-ticks');
+      if (!g) return;
+      let html = '';
+      // 0 cm at y=120, each 1 cm = 14px -> up to 13 cm (y=302)
+      for (let cm = 0; cm <= 13; cm++) {
+        const y = 120 + cm * 14;
+        html += `<line x1="222" y1="${y}" x2="${cm % 3 === 0 ? 238 : 231}" y2="${y}" stroke="var(--on-surface-variant)" stroke-width="1.5"/>`;
+        if (cm > 0 && cm % 3 === 0) {
+          html += `<text x="242" y="${y + 4}" font-size="10" font-weight="700" fill="var(--on-surface-variant)">${cm}</text>`;
+        }
+      }
+      g.innerHTML = html;
+    }
+
+    function computeCurrentExtensionCm() {
+      const h = appState.hooke;
+      const zeroOffset = h.isZeroed ? 0 : 0.5;
+      if (h.damaged) {
+        // Permanent deformation + stretched non-linearly
+        return Number((zeroOffset + 1.5 + h.weightsCount * 1.9).toFixed(1));
+      }
+      return Number((zeroOffset + h.weightsCount * CM_PER_10G).toFixed(1));
+    }
+
+    function renderHookeSpringSvg() {
+      const h = appState.hooke;
+      const extCm = computeCurrentExtensionCm();
+      const pointerY = Math.min(305, 120 + extCm * 14);
+
+      const springPath = document.getElementById('hooke-spring-path');
+      if (springPath) {
+        const startY = 34;
+        const coils = 10;
+        const span = pointerY - startY;
+        const step = span / coils;
+        let d = `M 150 ${startY}`;
+        for (let i = 0; i < coils; i++) {
+          const y1 = startY + i * step + step * 0.25;
+          const y2 = startY + i * step + step * 0.75;
+          const x1 = 150 - 16;
+          const x2 = 150 + 16;
+          d += ` L ${x1} ${y1} L ${x2} ${y2}`;
+        }
+        d += ` L 150 ${pointerY}`;
+        springPath.setAttribute('d', d);
+        springPath.setAttribute('stroke', h.damaged ? 'var(--error)' : 'var(--on-surface)');
+      }
+
+      const pointerGroup = document.getElementById('hooke-pointer-group');
+      if (pointerGroup) {
+        const dy = pointerY - 120;
+        pointerGroup.setAttribute('transform', `translate(0, ${dy})`);
+      }
+
+      const weightsGroup = document.getElementById('hooke-weights-group');
+      if (weightsGroup) {
+        let wHtml = `<path d="M 150 ${pointerY} L 150 ${pointerY + 10} C 158 ${pointerY + 10}, 158 ${pointerY + 20}, 150 ${pointerY + 20}" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>`;
+        for (let i = 0; i < h.weightsCount; i++) {
+          const wy = pointerY + 20 + i * 13;
+          if (wy < 335) {
+            wHtml += `<rect x="132" y="${wy}" width="36" height="11" rx="5" fill="${i >= HOOKE_LIMIT_COUNT ? 'var(--error)' : 'var(--tertiary)'}" stroke="var(--surface-container-low)" stroke-width="1.5"/>`;
+          }
+        }
+        weightsGroup.innerHTML = wHtml;
+      }
+
+      const wDisp = document.getElementById('hooke-weight-display');
+      if (wDisp) wDisp.textContent = `${h.weightsCount * 10} g`;
+
+      const eDisp = document.getElementById('hooke-ext-display');
+      if (eDisp) eDisp.textContent = `${extCm.toFixed(1)} cm`;
+    }
+
+    function renderHookeChart() {
+      const svg = document.getElementById('hooke-chart-svg');
+      if (!svg) return;
+
+      const padL = 52;
+      const padR = 24;
+      const padT = 26;
+      const padB = 42;
+      const W = 420;
+      const H = 270;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // X: 0 to 80g, Y: 0 to 18cm
+      const toX = (g) => padL + (g / 80) * plotW;
+      const toY = (cm) => padT + plotH - (Math.min(cm, 18) / 18) * plotH;
+
+      let out = '';
+      // Dashed horizontal gridlines
+      for (let cm = 0; cm <= 18; cm += 3) {
+        const y = toY(cm);
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+        out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="var(--on-surface-variant)">${cm}</text>`;
+      }
+      for (let g = 0; g <= 80; g += 20) {
+        const x = toX(g);
+        out += `<text x="${x}" y="${H - 18}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface-variant)">${g}g</text>`;
+      }
+      // Axis labels
+      out += `<text x="${padL + plotW / 2}" y="${H - 3}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">砝碼總重量 (公克重)</text>`;
+      out += `<text x="14" y="${padT + plotH / 2}" transform="rotate(-90, 14, ${padT + plotH / 2})" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">伸長量 (cm)</text>`;
+
+      // Elastic Limit line at 60g
+      const limitX = toX(60);
+      out += `<line x1="${limitX}" y1="${padT}" x2="${limitX}" y2="${padT + plotH}" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4"/>`;
+      out += `<text x="${limitX - 4}" y="${padT + 12}" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)">彈性限度 60g</text>`;
+
+      // Reference ideal Hooke's law line (up to 60g)
+      out += `<line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(60)}" y2="${toY(9)}" stroke="var(--data-context)" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/>`;
+
+      // Recorded user points sorted by weight
+      const pts = [...appState.hooke.records].sort((a, b) => a.weight - b.weight);
+      if (pts.length > 1) {
+        let poly = '';
+        pts.forEach((p, idx) => {
+          poly += (idx === 0 ? 'M ' : ' L ') + `${toX(p.weight)} ${toY(p.ext)}`;
+        });
+        out += `<path d="${poly}" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      pts.forEach((p) => {
+        const cx = toX(p.weight);
+        const cy = toY(p.ext);
+        const fill = p.damaged ? 'var(--error)' : 'var(--data-1)';
+        out += `<circle cx="${cx}" cy="${cy}" r="6" fill="${fill}" stroke="var(--surface-container-low)" stroke-width="2"/>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    function renderHookeTableAndQuests() {
+      const h = appState.hooke;
+      const tbody = document.getElementById('hooke-table-body');
+      if (tbody) {
+        if (h.records.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="muted">請先歸零並掛上砝碼以紀錄數據。</td></tr>`;
+        } else {
+          tbody.innerHTML = h.records.map((r) => `
+            <tr>
+              <td>${r.count} 個</td>
+              <td>${r.weight} g</td>
+              <td>${r.ext.toFixed(1)} cm</td>
+              <td>${r.damaged ? '<span style="color: var(--error); font-weight: 700;">超過彈性限度</span>' : '<span style="color: var(--positive); font-weight: 700;">正常正比</span>'}</td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      let qCount = 0;
+      const q1El = document.getElementById('hq-1');
+      const q2El = document.getElementById('hq-2');
+      const q3El = document.getElementById('hq-3');
+      if (h.quests.q1) qCount++;
+      if (h.quests.q2) qCount++;
+      if (h.quests.q3) qCount++;
+
+      if (q1El) q1El.style.color = h.quests.q1 ? 'var(--positive)' : 'var(--on-surface-variant)';
+      if (q2El) q2El.style.color = h.quests.q2 ? 'var(--positive)' : 'var(--on-surface-variant)';
+      if (q3El) q3El.style.color = h.quests.q3 ? 'var(--positive)' : 'var(--on-surface-variant)';
+
+      const qb = document.getElementById('hooke-quest-badge');
+      if (qb) qb.textContent = `任務進度：${qCount} / 3`;
+
+      if (qCount === 3) {
+        unlockBadge('hooke', 6);
+      }
+    }
+
+    function recordHookeMeasurement() {
+      const h = appState.hooke;
+      if (!h.isZeroed) return;
+      const weight = h.weightsCount * 10;
+      const ext = computeCurrentExtensionCm();
+      const existing = h.records.find((r) => r.weight === weight && r.damaged === h.damaged);
+      if (!existing) {
+        h.records.push({ count: h.weightsCount, weight, ext, damaged: h.damaged });
+      }
+      // Check Quest 2: at least 4 distinct normal weights > 0
+      const normalCount = h.records.filter((r) => !r.damaged && r.weight > 0).length;
+      if (normalCount >= 4 && !h.quests.q2) {
+        h.quests.q2 = true;
+        addStars(3);
+      }
+    }
+
+    function zeroSpringScale() {
+      const h = appState.hooke;
+      const fb = document.getElementById('hooke-feedback');
+      if (h.weightsCount > 0) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-warning';
+          fb.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" width="18" height="18"></i><span>請先取下所有砝碼，再進行空載歸零校正！</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        return;
+      }
+      if (h.damaged) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<i data-lucide="x-circle" aria-hidden="true" width="18" height="18"></i><span>這條彈簧已經超過彈性限度產生永久變形，無法歸零了！請點選「更換新彈簧」。</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        return;
+      }
+      h.isZeroed = true;
+      if (!h.quests.q1) {
+        h.quests.q1 = true;
+        addStars(2);
+      }
+      recordHookeMeasurement();
+      renderHookeAll();
+      if (fb) {
+        fb.className = 'feedback-box feedback-success';
+        fb.innerHTML = `<i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i><span>歸零完成！現在讀數是 0.0 cm，可以開始掛砝碼觀察正比關係了。</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      saveState();
+    }
+
+    function addHookeWeight() {
+      const h = appState.hooke;
+      const fb = document.getElementById('hooke-feedback');
+      if (!h.isZeroed) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-warning';
+          fb.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true" width="18" height="18"></i><span>等一下！你還沒按「彈簧秤歸零」，直接測量會有 +0.5 cm 誤差喔！</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        return;
+      }
+      if (h.weightsCount >= HOOKE_MAX_COUNT) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<i data-lucide="alert-octagon" aria-hidden="true" width="18" height="18"></i><span>已達掛鉤上限 80g！彈簧已嚴重變形，請按「更換新彈簧」。</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        return;
+      }
+      h.weightsCount++;
+      if (h.weightsCount > HOOKE_LIMIT_COUNT) {
+        h.damaged = true;
+        if (!h.quests.q3) {
+          h.quests.q3 = true;
+          addStars(3);
+        }
+        if (fb) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" width="18" height="18"></i><span>警告！掛重 ${h.weightsCount * 10}g 超過彈性限度（60g），彈簧發生永久形變，取下砝碼也無法恢復原狀了！</span>`;
+        }
+      } else if (fb) {
+        fb.className = 'feedback-box feedback-info';
+        fb.innerHTML = `<i data-lucide="info" aria-hidden="true" width="18" height="18"></i><span>目前掛重 ${h.weightsCount * 10}g，伸長量 ${(h.weightsCount * CM_PER_10G).toFixed(1)} cm（每加 10g 固定多伸長 1.5 cm）。</span>`;
+      }
+      recordHookeMeasurement();
+      renderHookeAll();
+      if (window.lucide) window.lucide.createIcons();
+      saveState();
+    }
+
+    function removeHookeWeight() {
+      const h = appState.hooke;
+      if (h.weightsCount <= 0) return;
+      h.weightsCount--;
+      const fb = document.getElementById('hooke-feedback');
+      if (h.damaged && h.weightsCount === 0 && fb) {
+        fb.className = 'feedback-box feedback-error';
+        fb.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true" width="18" height="18"></i><span>你看！全部砝碼取下後，指針仍停在 1.5 cm 回不去 0 了，這就是超過彈性限度的結果！</span>`;
+      } else if (fb) {
+        fb.className = 'feedback-box feedback-info';
+        fb.innerHTML = `<i data-lucide="info" aria-hidden="true" width="18" height="18"></i><span>已取下 10g 砝碼，目前總重 ${h.weightsCount * 10}g。</span>`;
+      }
+      renderHookeAll();
+      if (window.lucide) window.lucide.createIcons();
+      saveState();
+    }
+
+    function replaceSpring() {
+      appState.hooke.weightsCount = 0;
+      appState.hooke.damaged = false;
+      appState.hooke.isZeroed = true;
+      renderHookeAll();
+      const fb = document.getElementById('hooke-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-success';
+        fb.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true" width="18" height="18"></i><span>已換上全新彈簧並完成歸零！可以重新挑戰。</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      saveState();
+    }
+
+    function renderHookeAll() {
+      renderHookeSpringSvg();
+      renderHookeChart();
+      renderHookeTableAndQuests();
+    }
+
+    // =========================================================================
+    // SECTION 3 & GAME 2: TUG OF WAR BALANCE
+    // =========================================================================
+    let tugMode = 'free';
+    const TUG_CHALLENGES = [
+      { targetRight: 60, lockedSide: 'right', text: `挑戰題 1/3：乙隊施力 60 公克重，請調整「甲隊」拉力使迴紋針靜止平衡！` },
+      { targetLeft: 80, lockedSide: 'left', text: `挑戰題 2/3：甲隊施力 80 公克重，請調整「乙隊」拉力使迴紋針靜止平衡！` },
+      { targetRight: 30, lockedSide: 'right', text: `挑戰題 3/3：乙隊施力 30 公克重，請調整「甲隊」拉力使迴紋針靜止平衡！` }
+    ];
+    let tugChallengeIdx = 0;
+
+    function setTugMode(mode) {
+      tugMode = mode;
+      const freeBtn = document.getElementById('tug-mode-free');
+      const quizBtn = document.getElementById('tug-mode-quiz');
+      const banner = document.getElementById('tug-quiz-banner');
+      if (freeBtn) freeBtn.classList.toggle('active', mode === 'free');
+      if (quizBtn) quizBtn.classList.toggle('active', mode === 'quiz');
+      if (banner) banner.style.display = mode === 'quiz' ? 'flex' : 'none';
+
+      if (mode === 'quiz') {
+        tugChallengeIdx = 0;
+        setupTugChallenge();
+      } else {
+        unlockSliderLocks();
+      }
+    }
+
+    function unlockSliderLocks() {
+      const ls = document.getElementById('tug-left-slider');
+      const ln = document.getElementById('tug-left-number');
+      const rs = document.getElementById('tug-right-slider');
+      const rn = document.getElementById('tug-right-number');
+      if (ls) ls.disabled = false;
+      if (ln) ln.disabled = false;
+      if (rs) rs.disabled = false;
+      if (rn) rn.disabled = false;
+    }
+
+    function setupTugChallenge() {
+      const c = TUG_CHALLENGES[tugChallengeIdx];
+      const promptEl = document.getElementById('tug-quiz-prompt');
+      if (promptEl) promptEl.textContent = c.text;
+
+      unlockSliderLocks();
+      if (c.lockedSide === 'right') {
+        appState.tug.right = c.targetRight;
+        appState.tug.left = 20;
+        const rs = document.getElementById('tug-right-slider');
+        const rn = document.getElementById('tug-right-number');
+        if (rs) rs.disabled = true;
+        if (rn) rn.disabled = true;
+      } else {
+        appState.tug.left = c.targetLeft;
+        appState.tug.right = 20;
+        const ls = document.getElementById('tug-left-slider');
+        const ln = document.getElementById('tug-left-number');
+        if (ls) ls.disabled = true;
+        if (ln) ln.disabled = true;
+      }
+      renderTugAll(0);
+    }
+
+    function clampTugValue(val) {
+      let n = Number(val);
+      if (isNaN(n)) n = 0;
+      return Math.max(0, Math.min(100, Math.round(n / 10) * 10));
+    }
+
+    function syncTugLeftFromSlider(val) {
+      const v = clampTugValue(val);
+      appState.tug.left = v;
+      const num = document.getElementById('tug-left-number');
+      if (num) num.value = v;
+      renderTugAll(0);
+    }
+    function syncTugLeftFromNumber(val) {
+      const v = clampTugValue(val);
+      appState.tug.left = v;
+      const sld = document.getElementById('tug-left-slider');
+      if (sld) sld.value = v;
+      renderTugAll(0);
+    }
+    function syncTugRightFromSlider(val) {
+      const v = clampTugValue(val);
+      appState.tug.right = v;
+      const num = document.getElementById('tug-right-number');
+      if (num) num.value = v;
+      renderTugAll(0);
+    }
+    function syncTugRightFromNumber(val) {
+      const v = clampTugValue(val);
+      appState.tug.right = v;
+      const sld = document.getElementById('tug-right-slider');
+      if (sld) sld.value = v;
+      renderTugAll(0);
+    }
+
+    function renderTugAll(shiftPx) {
+      const l = appState.tug.left;
+      const r = appState.tug.right;
+
+      const ls = document.getElementById('tug-left-slider');
+      const ln = document.getElementById('tug-left-number');
+      const rs = document.getElementById('tug-right-slider');
+      const rn = document.getElementById('tug-right-number');
+      if (ls && ls.value != l) ls.value = l;
+      if (ln && ln.value != l) ln.value = l;
+      if (rs && rs.value != r) rs.value = r;
+      if (rn && rn.value != r) rn.value = r;
+
+      const lLabel = document.getElementById('tug-left-label');
+      const rLabel = document.getElementById('tug-right-label');
+      if (lLabel) lLabel.textContent = `${l} g`;
+      if (rLabel) rLabel.textContent = `${r} g`;
+
+      const ropeGroup = document.getElementById('tug-rope-group');
+      if (ropeGroup) {
+        const dx = typeof shiftPx === 'number' ? shiftPx : 0;
+        ropeGroup.style.transition = 'transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)';
+        ropeGroup.setAttribute('transform', `translate(${dx}, 0)`);
+      }
+
+      const netEl = document.getElementById('tug-net-result');
+      if (netEl) {
+        const diff = r - l;
+        if (diff === 0) {
+          netEl.textContent = `靜止平衡（合力 0 g）`;
+          netEl.style.color = 'var(--positive)';
+        } else if (diff > 0) {
+          netEl.textContent = `向右移動（乙隊勝 ${diff} g）`;
+          netEl.style.color = 'var(--secondary)';
+        } else {
+          netEl.textContent = `向左移動（甲隊勝 ${Math.abs(diff)} g）`;
+          netEl.style.color = 'var(--primary)';
+        }
+      }
+    }
+
+    function runTugSimulation() {
+      const l = appState.tug.left;
+      const r = appState.tug.right;
+      const diff = r - l; // positive -> moves right
+      const shift = Math.max(-75, Math.min(75, diff * 1.1));
+      renderTugAll(shift);
+
+      const fb = document.getElementById('tug-feedback');
+      if (fb) {
+        if (diff === 0) {
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i><span>兩隊施力都是 ${l} 公克重，同一直線上大小相同、方向相反，迴紋針停在中線達成平衡！</span>`;
+          if (tugMode === 'quiz') {
+            addStars(2);
+            if (tugChallengeIdx < TUG_CHALLENGES.length - 1) {
+              tugChallengeIdx++;
+              setTimeout(() => {
+                setupTugChallenge();
+              }, 1100);
+            } else {
+              unlockBadge('tug', 5);
+              fb.innerHTML = `<i data-lucide="award" aria-hidden="true" width="18" height="18"></i><span>太厲害了！完成 3 題拔河力平衡挑戰，解鎖「力平衡守護者」徽章！</span>`;
+            }
+          }
+        } else {
+          const winner = diff > 0 ? '乙隊（向右）' : '甲隊（向左）';
+          fb.className = 'feedback-box feedback-info';
+          fb.innerHTML = `<i data-lucide="arrow-right-left" aria-hidden="true" width="18" height="18"></i><span>兩邊力量不同，迴紋針向力量較大的${winner}移動了 ${Math.abs(diff)} 公克重的合力！</span>`;
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+      saveState();
+    }
+
+    function resetTugCenter() {
+      renderTugAll(0);
+    }
+
+    // =========================================================================
+    // SECTION 4 & GAME 3: FRICTION RACE TRACK
+    // =========================================================================
+    const FRICTION_SURFACES = {
+      tile: { name: '平滑磁磚面', pullBase: 15, slideBase: 110, bgVar: 'var(--tertiary-container)' },
+      wood: { name: '木板桌面', pullBase: 30, slideBase: 72, bgVar: 'var(--warning-container)' },
+      sand: { name: '粗糙砂紙面', pullBase: 55, slideBase: 34, bgVar: 'var(--surface-container-high)' }
+    };
+    let currentSurface = 'tile';
+    let currentCarMass = 'light';
+
+    function selectFrictionSurface(surf) {
+      currentSurface = surf;
+      ['tile', 'wood', 'sand'].forEach((s) => {
+        const btn = document.getElementById('surf-' + s);
+        if (btn) btn.classList.toggle('active', s === surf);
+      });
+      const trackBg = document.getElementById('friction-track-bg');
+      const texture = document.getElementById('friction-track-texture');
+      if (trackBg) trackBg.setAttribute('fill', FRICTION_SURFACES[surf].bgVar);
+      if (texture) {
+        let dots = '';
+        if (surf === 'wood') {
+          for (let x = 40; x < 630; x += 65) {
+            dots += `<line x1="${x}" y1="128" x2="${x + 38}" y2="128" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" opacity="0.45"/>`;
+          }
+        } else if (surf === 'sand') {
+          for (let x = 35; x < 640; x += 18) {
+            dots += `<circle cx="${x}" cy="127" r="2.2" fill="var(--on-surface-variant)"/><circle cx="${x + 8}" cy="136" r="2.2" fill="var(--on-surface-variant)"/>`;
+          }
+        }
+        texture.innerHTML = dots;
+      }
+      resetFrictionCarPos();
+    }
+
+    function selectCarMass(mass) {
+      currentCarMass = mass;
+      const lb = document.getElementById('car-light');
+      const hb = document.getElementById('car-heavy');
+      if (lb) lb.classList.toggle('active', mass === 'light');
+      if (hb) hb.classList.toggle('active', mass === 'heavy');
+      const cargo = document.getElementById('car-cargo-block');
+      if (cargo) cargo.setAttribute('opacity', mass === 'heavy' ? '1' : '0');
+      resetFrictionCarPos();
+    }
+
+    function resetFrictionCarPos() {
+      const car = document.getElementById('friction-car-group');
+      if (car) {
+        car.style.transition = 'transform 220ms ease-out';
+        car.setAttribute('transform', 'translate(45, 72)');
+      }
+    }
+
+    function markSurfaceTested(pullVal, slideVal) {
+      const key = currentSurface;
+      if (!appState.friction.testedSurfaces[key]) {
+        appState.friction.testedSurfaces[key] = { pull: null, slide: null };
+        addStars(2);
+      }
+      if (pullVal !== null) appState.friction.testedSurfaces[key].pull = pullVal;
+      if (slideVal !== null) appState.friction.testedSurfaces[key].slide = slideVal;
+
+      const count = Object.keys(appState.friction.testedSurfaces).length;
+      if (count >= 3) {
+        unlockBadge('friction', 5);
+      }
+      renderFrictionAll();
+      saveState();
+    }
+
+    function testPullForce() {
+      const s = FRICTION_SURFACES[currentSurface];
+      const mult = currentCarMass === 'heavy' ? 1.8 : 1.0;
+      const pullForce = Math.round(s.pullBase * mult);
+
+      const pullEl = document.getElementById('friction-pull-val');
+      if (pullEl) pullEl.textContent = `${pullForce} g`;
+
+      const car = document.getElementById('friction-car-group');
+      if (car) {
+        car.style.transition = 'transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1)';
+        car.setAttribute('transform', 'translate(105, 72)');
+      }
+
+      const fb = document.getElementById('friction-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-info';
+        fb.innerHTML = `<i data-lucide="gauge" aria-hidden="true" width="18" height="18"></i><span>在「${s.name}」拉動${currentCarMass === 'heavy' ? '載重車' : '空車'}需要 ${pullForce} 公克重！接觸面愈粗糙（或載重愈重），摩擦力愈大。</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      markSurfaceTested(pullForce, null);
+    }
+
+    function launchFrictionCar() {
+      const s = FRICTION_SURFACES[currentSurface];
+      const mult = currentCarMass === 'heavy' ? 0.72 : 1.0;
+      const slideCm = Math.round(s.slideBase * mult);
+      const pxShift = 45 + (slideCm / 120) * 515;
+
+      const distEl = document.getElementById('friction-dist-val');
+      if (distEl) distEl.textContent = `${slideCm} cm`;
+
+      const car = document.getElementById('friction-car-group');
+      if (car) {
+        car.style.transition = 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)';
+        car.setAttribute('transform', `translate(${pxShift}, 72)`);
+      }
+
+      const fb = document.getElementById('friction-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-success';
+        fb.innerHTML = `<i data-lucide="flag" aria-hidden="true" width="18" height="18"></i><span>在「${s.name}」以相同推力發射，小車滑行了 ${slideCm} 公分後停下！</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      markSurfaceTested(null, slideCm);
+    }
+
+    function renderFrictionAll() {
+      const tested = appState.friction.testedSurfaces;
+      const count = Object.keys(tested).length;
+      const cntEl = document.getElementById('friction-tested-count');
+      if (cntEl) cntEl.textContent = `已實測 ${count} / 3 種路面`;
+
+      const svg = document.getElementById('friction-chart-svg');
+      if (!svg) return;
+      const keys = ['tile', 'wood', 'sand'];
+      const colors = { tile: 'var(--data-3)', wood: 'var(--data-4)', sand: 'var(--data-1)' };
+      let out = `<text x="12" y="18" font-size="12" font-weight="700" fill="var(--on-surface)">各路面滑行距離比較 (cm)</text>`;
+      keys.forEach((k, idx) => {
+        const y = 38 + idx * 46;
+        const val = tested[k] && tested[k].slide ? tested[k].slide : 0;
+        const w = (val / 120) * 210;
+        out += `<text x="12" y="${y + 16}" font-size="11" font-weight="700" fill="var(--on-surface-variant)">${FRICTION_SURFACES[k].name}</text>`;
+        out += `<rect x="108" y="${y}" width="210" height="22" rx="11" fill="var(--surface-container-high)"/>`;
+        if (val > 0) {
+          out += `<rect x="108" y="${y}" width="${w}" height="22" rx="11" fill="${colors[k]}"/>`;
+          out += `<text x="${114 + w}" y="${y + 15}" font-size="11" font-weight="800" fill="var(--on-surface)">${val}cm</text>`;
+        } else {
+          out += `<text x="116" y="${y + 15}" font-size="10" font-weight="600" fill="var(--on-surface-variant)">尚未發射測試</text>`;
+        }
+      });
+      svg.innerHTML = out;
+    }
+
+    // =========================================================================
+    // SECTION 5: ENERGY CONSERVATION & GAME 4 SPEED
+    // =========================================================================
+    function updateEnergyLab(val) {
+      const t = Number(val) / 100; // 0 to 1
+      // Quadratic bezier from (30,35) ctrl(190, 255) -> y height curve
+      const x = 30 + t * 320;
+      const norm = (t - 0.5) * 2; // -1 to 1
+      const heightRatio = norm * norm; // 1 at edges, 0 at bottom
+      const y = 145 - heightRatio * 110;
+
+      const ball = document.getElementById('energy-ball');
+      if (ball) ball.setAttribute('transform', `translate(${x}, ${y})`);
+
+      const pe = Math.round(heightRatio * 100);
+      const ke = 100 - pe;
+
+      const peVal = document.getElementById('pe-val');
+      const keVal = document.getElementById('ke-val');
+      const peBar = document.getElementById('pe-bar');
+      const keBar = document.getElementById('ke-bar');
+      const desc = document.getElementById('energy-desc');
+      if (peVal) peVal.textContent = `${pe} 焦耳`;
+      if (keVal) keVal.textContent = `${ke} 焦耳`;
+      if (peBar) peBar.style.width = `${pe}%`;
+      if (keBar) keBar.style.width = `${ke}%`;
+      if (desc) {
+        if (pe >= 85) {
+          desc.textContent = `在坡道高點！高度最高所以重力位能很大（${pe} J），總能量依然保持 100 焦耳不變。`;
+        } else if (ke >= 85) {
+          desc.textContent = `到達最低點！所有位能幾乎都轉換成動能（${ke} J），此時滑車速度最快！`;
+        } else {
+          desc.textContent = `位能與動能正在互相轉換中（位能 ${pe} J ＋ 動能 ${ke} J ＝ 100 J 總能量守恆）。`;
+        }
+      }
+    }
+
+    const RACERS = {
+      snail:   { name: '蝸牛', kmh: 0.011, ms: 0.003 },
+      kid:     { name: '跑步小將', kmh: 18, ms: 5 },
+      bolt:    { name: '博爾特', kmh: 39, ms: 10.83 },
+      rhino:   { name: '犀牛', kmh: 56, ms: 15.56 },
+      ostrich: { name: '鴕鳥', kmh: 72, ms: 20 }
+    };
+    let raceMode = 'fixed-dist';
+
+    function setRaceMode(mode) {
+      raceMode = mode;
+      const dBtn = document.getElementById('race-mode-dist');
+      const tBtn = document.getElementById('race-mode-time');
+      if (dBtn) dBtn.classList.toggle('active', mode === 'fixed-dist');
+      if (tBtn) tBtn.classList.toggle('active', mode === 'fixed-time');
+    }
+
+    function startAnimalRace() {
+      const selA = document.getElementById('racer-a');
+      const selB = document.getElementById('racer-b');
+      if (!selA || !selB) return;
+      const a = RACERS[selA.value];
+      const b = RACERS[selB.value];
+      if (!a || !b) return;
+
+      const tagA = document.getElementById('racer-a-tag');
+      const tagB = document.getElementById('racer-b-tag');
+      if (tagA) tagA.textContent = `${a.name} (${a.kmh} km/h)`;
+      if (tagB) tagB.textContent = `${b.name} (${b.kmh} km/h)`;
+
+      const sprA = document.getElementById('racer-a-sprite');
+      const sprB = document.getElementById('racer-b-sprite');
+      if (sprA && sprB) {
+        sprA.style.transition = 'none';
+        sprB.style.transition = 'none';
+        sprA.setAttribute('transform', 'translate(36, 52)');
+        sprB.setAttribute('transform', 'translate(36, 120)');
+        // Force reflow
+        void sprA.getBoundingClientRect();
+
+        if (raceMode === 'fixed-dist') {
+          const maxKmh = Math.max(a.kmh, b.kmh);
+          const durA = Math.min(2000, Math.max(420, (maxKmh / a.kmh) * 600));
+          const durB = Math.min(2000, Math.max(420, (maxKmh / b.kmh) * 600));
+          sprA.style.transition = `transform ${durA}ms linear`;
+          sprB.style.transition = `transform ${durB}ms linear`;
+          sprA.setAttribute('transform', 'translate(365, 52)');
+          sprB.setAttribute('transform', 'translate(365, 120)');
+        } else {
+          // Fixed time 10s -> distance proportional to speed
+          const maxMs = Math.max(a.ms, b.ms);
+          const endA = 36 + (a.ms / maxMs) * 329;
+          const endB = 36 + (b.ms / maxMs) * 329;
+          sprA.style.transition = 'transform 900ms ease-out';
+          sprB.style.transition = 'transform 900ms ease-out';
+          sprA.setAttribute('transform', `translate(${endA}, 52)`);
+          sprB.setAttribute('transform', `translate(${endB}, 120)`);
+        }
+      }
+
+      // Render Bar Chart
+      const chart = document.getElementById('race-chart-svg');
+      const fb = document.getElementById('race-feedback');
+      if (raceMode === 'fixed-dist') {
+        const timeA = +(100 / a.ms).toFixed(1);
+        const timeB = +(100 / b.ms).toFixed(1);
+        const faster = a.kmh >= b.kmh ? a : b;
+        if (chart) {
+          const maxT = Math.max(timeA, timeB);
+          const wA = Math.max(18, (timeA / maxT) * 200);
+          const wB = Math.max(18, (timeB / maxT) * 200);
+          chart.innerHTML = `
+            <text x="10" y="20" font-size="12" font-weight="700" fill="var(--on-surface)">固定 100 公尺花費時間（愈短愈快）</text>
+            <text x="10" y="64" font-size="12" font-weight="700" fill="var(--primary)">${a.name}</text>
+            <rect x="85" y="48" width="${wA}" height="24" rx="12" fill="var(--data-1)"/>
+            <text x="${92 + wA}" y="64" font-size="11" font-weight="800" fill="var(--on-surface)">${timeA > 9999 ? '超過 9 小時' : timeA + ' 秒'}</text>
+            <text x="10" y="114" font-size="12" font-weight="700" fill="var(--secondary)">${b.name}</text>
+            <rect x="85" y="98" width="${wB}" height="24" rx="12" fill="var(--data-2)"/>
+            <text x="${92 + wB}" y="114" font-size="11" font-weight="800" fill="var(--on-surface)">${timeB > 9999 ? '超過 9 小時' : timeB + ' 秒'}</text>
+          `;
+        }
+        if (fb) {
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<i data-lucide="trophy" aria-hidden="true" width="18" height="18"></i><span>跑完 100 公尺時，「${faster.name}」花費時間最少，所以跑得最快！</span>`;
+        }
+      } else {
+        const distA = +(a.ms * 10).toFixed(2);
+        const distB = +(b.ms * 10).toFixed(2);
+        const faster = a.kmh >= b.kmh ? a : b;
+        if (chart) {
+          const maxD = Math.max(distA, distB);
+          const wA = Math.max(12, (distA / maxD) * 200);
+          const wB = Math.max(12, (distB / maxD) * 200);
+          chart.innerHTML = `
+            <text x="10" y="20" font-size="12" font-weight="700" fill="var(--on-surface)">固定 10 秒移動距離（愈長愈快）</text>
+            <text x="10" y="64" font-size="12" font-weight="700" fill="var(--primary)">${a.name}</text>
+            <rect x="85" y="48" width="${wA}" height="24" rx="12" fill="var(--data-1)"/>
+            <text x="${92 + wA}" y="64" font-size="11" font-weight="800" fill="var(--on-surface)">${distA} 公尺</text>
+            <text x="10" y="114" font-size="12" font-weight="700" fill="var(--secondary)">${b.name}</text>
+            <rect x="85" y="98" width="${wB}" height="24" rx="12" fill="var(--data-2)"/>
+            <text x="${92 + wB}" y="114" font-size="11" font-weight="800" fill="var(--on-surface)">${distB} 公尺</text>
+          `;
+        }
+        if (fb) {
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<i data-lucide="trophy" aria-hidden="true" width="18" height="18"></i><span>同樣跑 10 秒鐘，「${faster.name}」移動距離最長，所以速度最快！</span>`;
+        }
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    const SPEED_QUESTIONS = [
+      { id: 'sq1', text: `第 1 題：小南跑 100 公尺花了 20 秒，請問小南的速度是多少「公尺／秒」？`, ans: 5, hint: `速度 ＝ 距離 ÷ 時間 ＝ 100 ÷ 20 ＝ 5` },
+      { id: 'sq2', text: `第 2 題：鴕鳥 1 小時可以跑 72 公里，若保持相同速度跑 2 小時，總共能跑多少「公里」？`, ans: 144, hint: `距離 ＝ 速度 × 時間 ＝ 72 × 2 ＝ 144` },
+      { id: 'sq3', text: `第 3 題：一輛模型車在軌道上 6 秒跑了 48 公尺，它的速度是多少「公尺／秒」？`, ans: 8, hint: `速度 ＝ 48 ÷ 6 ＝ 8 公尺／秒` }
+    ];
+
+    function renderSpeedQuiz() {
+      const q = SPEED_QUESTIONS[appState.speed.quizIndex % SPEED_QUESTIONS.length];
+      const qText = document.getElementById('speed-q-text');
+      const badge = document.getElementById('speed-quiz-badge');
+      const inp = document.getElementById('speed-answer-input');
+      if (qText) qText.textContent = q.text;
+      if (badge) badge.textContent = `計算闖關：${Object.keys(appState.speed.solvedIds).length} / 3 題`;
+      if (inp) inp.value = '';
+    }
+
+    function submitSpeedAnswer() {
+      const inp = document.getElementById('speed-answer-input');
+      const fb = document.getElementById('speed-quiz-feedback');
+      if (!inp || !fb) return;
+      const q = SPEED_QUESTIONS[appState.speed.quizIndex % SPEED_QUESTIONS.length];
+      const val = parseFloat(inp.value);
+      if (isNaN(val)) {
+        fb.innerHTML = `<div class="feedback-box feedback-warning">請先輸入數字答案！</div>`;
+        return;
+      }
+      if (Math.abs(val - q.ans) < 0.01) {
+        if (!appState.speed.solvedIds[q.id]) {
+          appState.speed.solvedIds[q.id] = true;
+          addStars(3);
+        }
+        const total = Object.keys(appState.speed.solvedIds).length;
+        if (total >= 3) {
+          unlockBadge('speed', 6);
+          fb.innerHTML = `<div class="feedback-box feedback-success"><i data-lucide="award" aria-hidden="true" width="18" height="18"></i><span>答對了！${q.hint}。你已解鎖「極速計算王」徽章！</span></div>`;
+        } else {
+          fb.innerHTML = `<div class="feedback-box feedback-success"><i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i><span>答對了！${q.hint}。點選「換下一題」繼續挑戰！</span></div>`;
+        }
+        renderSpeedQuiz();
+        saveState();
+      } else {
+        fb.innerHTML = `<div class="feedback-box feedback-error"><i data-lucide="x-circle" aria-hidden="true" width="18" height="18"></i><span>還差一點點！提示：把距離除以時間試試看。</span></div>`;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function nextSpeedQuestion() {
+      appState.speed.quizIndex = (appState.speed.quizIndex + 1) % SPEED_QUESTIONS.length;
+      const fb = document.getElementById('speed-quiz-feedback');
+      if (fb) fb.innerHTML = '';
+      renderSpeedQuiz();
+    }
+
+    // =========================================================================
+    // SECTION 6: PURE JS ISO-18004 QR CODE ENCODER + GITHUB DEPLOY HELPER
+    // =========================================================================
+    const QR_GF_EXP = new Uint8Array(512);
+    const QR_GF_LOG = new Uint8Array(256);
+    (function initGF() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+
+    function rsGenPoly(deg) {
+      let poly = [1];
+      for (let i = 0; i < deg; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = QR_GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function rsEncode(data, ecCount) {
+      const gen = rsGenPoly(ecCount);
+      const res = new Uint8Array(data.length + ecCount);
+      res.set(data);
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            res[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    // ECC Level L table for Versions 1..8
+    const QR_VERSIONS = [
+      null,
+      { size: 21, totalData: 19,  blocks: 1, ecPerBlock: 7,  align: [] },
+      { size: 25, totalData: 34,  blocks: 1, ecPerBlock: 10, align: [6, 18] },
+      { size: 29, totalData: 55,  blocks: 1, ecPerBlock: 15, align: [6, 22] },
+      { size: 33, totalData: 80,  blocks: 1, ecPerBlock: 20, align: [6, 26] },
+      { size: 37, totalData: 108, blocks: 1, ecPerBlock: 26, align: [6, 30] },
+      { size: 41, totalData: 136, blocks: 2, ecPerBlock: 18, align: [6, 34] },
+      { size: 45, totalData: 156, blocks: 2, ecPerBlock: 20, align: [6, 22, 38] },
+      { size: 49, totalData: 194, blocks: 2, ecPerBlock: 24, align: [6, 24, 42] }
+    ];
+
+    function buildQRMatrix(text) {
+      const bytes = new TextEncoder().encode(text || 'science-unit4');
+      let ver = 1;
+      for (let v = 1; v <= 8; v++) {
+        // 4 bits mode + 8 bits len = 12 bits + 4 bits term = 2 bytes overhead
+        if (bytes.length + 2 <= QR_VERSIONS[v].totalData) {
+          ver = v;
+          break;
+        }
+        if (v === 8) ver = 8;
+      }
+      const spec = QR_VERSIONS[ver];
+      const maxBytes = spec.totalData - 2;
+      const payload = bytes.slice(0, maxBytes);
+
+      // Bit buffer
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(payload.length, 8);
+      for (let i = 0; i < payload.length; i++) pushBits(payload[i], 8);
+      // Terminator
+      for (let i = 0; i < 4 && bits.length < spec.totalData * 8; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCW = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataCW.push(b);
+      }
+      const pads = [0xec, 0x11];
+      let pi = 0;
+      while (dataCW.length < spec.totalData) {
+        dataCW.push(pads[pi % 2]);
+        pi++;
+      }
+
+      // Split into blocks & RS encode
+      const bLen = spec.totalData / spec.blocks;
+      const dataBlocks = [];
+      const ecBlocks = [];
+      for (let b = 0; b < spec.blocks; b++) {
+        const blk = dataCW.slice(b * bLen, (b + 1) * bLen);
+        dataBlocks.push(blk);
+        ecBlocks.push(rsEncode(blk, spec.ecPerBlock));
+      }
+
+      const finalBytes = [];
+      for (let i = 0; i < bLen; i++) {
+        for (let b = 0; b < spec.blocks; b++) finalBytes.push(dataBlocks[b][i]);
+      }
+      for (let i = 0; i < spec.ecPerBlock; i++) {
+        for (let b = 0; b < spec.blocks; b++) finalBytes.push(ecBlocks[b][i]);
+      }
+
+      const N = spec.size;
+      const grid = Array.from({ length: N }, () => new Int8Array(N).fill(-1)); // -1 unset
+      const fixed = Array.from({ length: N }, () => new Uint8Array(N));
+
+      const setFixed = (r, c, v) => {
+        if (r >= 0 && r < N && c >= 0 && c < N) {
+          grid[r][c] = v;
+          fixed[r][c] = 1;
+        }
+      };
+
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+            if (r === -1 || r === 7 || c === -1 || c === 7) {
+              setFixed(rr, cc, 0);
+            } else if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+              setFixed(rr, cc, 1);
+            } else {
+              setFixed(rr, cc, 0);
+            }
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, N - 7);
+      drawFinder(N - 7, 0);
+
+      // Alignment patterns
+      for (let i = 0; i < spec.align.length; i++) {
+        for (let j = 0; j < spec.align.length; j++) {
+          const ar = spec.align[i];
+          const ac = spec.align[j];
+          if (fixed[ar][ac]) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const isDark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+              setFixed(ar + dr, ac + dc, isDark ? 1 : 0);
+            }
+          }
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < N - 8; i++) {
+        setFixed(6, i, i % 2 === 0 ? 1 : 0);
+        setFixed(i, 6, i % 2 === 0 ? 1 : 0);
+      }
+
+      // Dark module & reserve format area
+      setFixed(N - 8, 8, 1);
+      for (let i = 0; i < 9; i++) {
+        if (!fixed[8][i]) setFixed(8, i, 0);
+        if (!fixed[i][8]) setFixed(i, 8, 0);
+      }
+      for (let i = 0; i < 8; i++) {
+        if (!fixed[8][N - 1 - i]) setFixed(8, N - 1 - i, 0);
+        if (!fixed[N - 1 - i][8]) setFixed(N - 1 - i, 8, 0);
+      }
+
+      // Version info for >= 7
+      if (ver >= 7) {
+        let rem = ver << 12;
+        for (let i = 17; i >= 12; i--) {
+          if ((rem >> i) & 1) rem ^= (0x1f25 << (i - 12));
+        }
+        const vInfo = (ver << 12) | rem;
+        for (let i = 0; i < 18; i++) {
+          const bit = (vInfo >> i) & 1;
+          const r = Math.floor(i / 3);
+          const c = N - 11 + (i % 3);
+          setFixed(r, c, bit);
+          setFixed(c, r, bit);
+        }
+      }
+
+      // Place data bits (zigzag) + Mask 0 (r + c) % 2 === 0
+      const allBits = [];
+      for (let i = 0; i < finalBytes.length; i++) {
+        for (let b = 7; b >= 0; b--) allBits.push((finalBytes[i] >> b) & 1);
+      }
+
+      let bitIdx = 0;
+      let up = true;
+      for (let col = N - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let rowStep = 0; rowStep < N; rowStep++) {
+          const r = up ? N - 1 - rowStep : rowStep;
+          for (let dc = 0; dc < 2; dc++) {
+            const c = col - dc;
+            if (!fixed[r][c]) {
+              const rawBit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+              const masked = ((r + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+              grid[r][c] = masked;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Write format info for ECC L (01) + Mask 0 (000) -> 0x77c4
+      const fmt = 0x77c4;
+      const fmtCoords1 = [
+        [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+        [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+      ];
+      const fmtCoords2 = [
+        [N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],
+        [8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >> (14 - i)) & 1;
+        grid[fmtCoords1[i][0]][fmtCoords1[i][1]] = bit;
+        grid[fmtCoords2[i][0]][fmtCoords2[i][1]] = bit;
+      }
+
+      return grid;
+    }
+
+    function renderQRCode(text) {
+      const svgEl = document.getElementById('generated-qr-svg');
+      const cap = document.getElementById('qr-caption');
+      if (!svgEl) return;
+      const val = (text || '').trim() || 'science5a.github.io/force-motion-lab/';
+      const mat = buildQRMatrix(val);
+      const N = mat.length;
+      const pad = 4;
+      const view = N + pad * 2;
+      let rects = `<rect width="${view}" height="${view}" fill="var(--surface-container-low)"/>`;
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (mat[r][c] === 1) {
+            rects += `<rect x="${c + pad}" y="${r + pad}" width="1" height="1" fill="var(--on-surface)"/>`;
+          }
+        }
+      }
+      svgEl.setAttribute('viewBox', `0 0 ${view} ${view}`);
+      svgEl.innerHTML = rects;
+      if (cap) cap.textContent = `掃描內容：${val}`;
+    }
+
+    function useCurrentPageUrl() {
+      const inp = document.getElementById('qr-input-url');
+      if (!inp) return;
+      const cur = window.location.href;
+      const clean = (cur && cur !== 'about:blank' && !cur.startsWith('blob:') && !cur.startsWith('data:'))
+        ? cur
+        : 'science5a.github.io/force-motion-lab/';
+      inp.value = clean;
+      renderQRCode(clean);
+    }
+
+    function downloadQRCodeSvg() {
+      const svgEl = document.getElementById('generated-qr-svg');
+      if (!svgEl) return;
+      const cs = getComputedStyle(document.documentElement);
+      const bgVal = cs.getPropertyValue('--surface-container-low').trim();
+      const fgVal = cs.getPropertyValue('--on-surface').trim();
+      const svgStr = svgEl.outerHTML
+        .replace(/var\(--surface-container-low\)/g, bgVal)
+        .replace(/var\(--on-surface\)/g, fgVal);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: svgStr,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'science-unit4-qrcode.svg'
+        });
+      }
+      const fb = document.getElementById('share-feedback');
+      if (fb) fb.innerHTML = `<div class="feedback-box feedback-success">已匯出 QR Code 向量圖檔！</div>`;
+    }
+
+    function updateGitHubPreview() {
+      const u = document.getElementById('gh-user-input');
+      const r = document.getElementById('gh-repo-input');
+      const out = document.getElementById('gh-pages-url');
+      if (!u || !r || !out) return;
+      const user = (u.value || 'science5a').trim();
+      const repo = (r.value || 'force-motion-lab').trim();
+      out.textContent = `${user}.github.io/${repo}/`;
+    }
+
+    function applyGitHubUrlToQR() {
+      const out = document.getElementById('gh-pages-url');
+      const inp = document.getElementById('qr-input-url');
+      if (!out || !inp) return;
+      inp.value = out.textContent;
+      renderQRCode(inp.value);
+      const fb = document.getElementById('share-feedback');
+      if (fb) fb.innerHTML = `<div class="feedback-box feedback-success">已將 GitHub Pages 網址套用到左側 QR Code！</div>`;
+    }
+
+    function downloadSelfHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: htmlContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'index.html'
+        });
+      }
+      const fb = document.getElementById('share-feedback');
+      if (fb) fb.innerHTML = `<div class="feedback-box feedback-success">已匯出 index.html，可直接上傳至 GitHub 倉庫！</div>`;
+    }
+
+    function copyDeployCommands(btn) {
+      const repoEl = document.getElementById('gh-repo-input');
+      const repo = repoEl ? (repoEl.value || 'force-motion-lab').trim() : 'force-motion-lab';
+      const cmd = `git init && git add index.html && git commit -m "發布國小自然第4單元網站" && git branch -M main`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).catch(() => {});
+      }
+      const fb = document.getElementById('share-feedback');
+      if (fb) fb.innerHTML = `<div class="feedback-box feedback-info">已複製 ${repo} 部署指令至剪貼簿！</div>`;
+      if (btn) {
+        btn.textContent = '已複製指令！';
+        setTimeout(() => {
+          btn.innerHTML = `<i data-lucide="copy" aria-hidden="true" width="16" height="16"></i><span>複製 Git 部署指令</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }, 2000);
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => obs.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+              ...saved,
+              badges: { ...DEFAULT_STATE.badges, ...(saved.badges || {}) },
+              hooke: { ...DEFAULT_STATE.hooke, ...(saved.hooke || {}) },
+              tug: { ...DEFAULT_STATE.tug, ...(saved.tug || {}) },
+              friction: { ...DEFAULT_STATE.friction, ...(saved.friction || {}) },
+              speed: { ...DEFAULT_STATE.speed, ...(saved.speed || {}) }
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      buildRulerTicks();
+      renderForcesQuiz();
+      renderHookeAll();
+      renderTugAll(0);
+      selectFrictionSurface('tile');
+      renderFrictionAll();
+      updateEnergyLab(15);
+      renderSpeedQuiz();
+      updateGitHubPreview();
+      renderQRCode(document.getElementById('qr-input-url') ? document.getElementById('qr-input-url').value : '');
+      updatePassportUI();
+      initScrollReveal();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
